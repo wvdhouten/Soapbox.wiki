@@ -13,14 +13,14 @@ From the `Soapbox.DataAccess.Sqlite` directory, you can update the database usin
 dotnet ef database update -s ../Soapbox.Web
 ```
 
+# Rolling back a migration
+In case you want to remove a migration, but the database has already been updated, you'll need to perform a rollback to the appropriate migration. From the `Soapbox.DataAccess.Sqlite` directory, you can remove the latest migration using the following command:
+```
+dotnet ef database update {MigrationName} ../Soapbox.Web
+```
+
 # Removing the last migration
 In some scenarios, you might have made a mistake in a migration, or have made an incomplete migration and want to fix it. From the `Soapbox.DataAccess.Sqlite` directory, you can remove the latest migration using the following command:
 ```
 dotnet ef migrations remove -s ../Soapbox.Web
-```
-
-# Rolling back a migration
-In case you want to remove a migration, but the database has already been updated, you'll need to perform a rollback to the appropriate migration. From the `Soapbox.DataAccess.Sqlite` directory, you can remove the latest migration using the following command:
-```
-dotnet ef database update -TargetMigration:{MigrationName}
 ```
